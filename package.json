@@ -1,0 +1,18 @@
+{
+  "name": "shopmini-arch-lab",
+  "version": "1.0.0",
+  "description": "ShopMini Architecture Lab covering 20 Software Architecture Exam Questions",
+  "private": true,
+  "scripts": {
+    "test": "node --test services/order/order.test.js services/voucher/voucher.test.js",
+    "build:jamstack": "node jamstack/build.js",
+    "replay:es": "node event-sourcing/replay.js",
+    "loadtest": "node tests/load-test.js",
+    "start:ms": "node services/run-all.js",
+    "start:mfe": "node micro-frontends/server.js",
+    "start:es": "node event-sourcing/server.js",
+    "start:eda": "node event-driven/server.js",
+    "start:kappa": "node kappa-analytics/stream-job.js",
+    "start:agent": "node llm-agent/server.js"
+  }
+}

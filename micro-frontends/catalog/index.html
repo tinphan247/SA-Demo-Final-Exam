@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"/><title>MFE Catalog (:3011)</title>
+<style>body{font-family:system-ui;margin:14px;background:#f8fafc} .card{background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:12px;margin-bottom:10px} button{background:#2563eb;color:#fff;border:0;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600}</style>
+</head>
+<body>
+  <small style="color:#0d9488;font-weight:700">MFE CATALOG · Team A (:3011)</small>
+  <div class="card"><b>Áo thun Basic ShopMini</b> — 175.000đ<br/><br/><button onclick="add('AO-01','Áo thun Basic',175000)">+ Thêm vào giỏ</button></div>
+  <div class="card"><b>Quần Jeans Slim</b> — 350.000đ<br/><br/><button onclick="add('QUAN-02','Quần Jeans Slim',350000)">+ Thêm vào giỏ</button></div>
+  <script>
+    function add(sku, name, price){
+      window.parent.postMessage({ type: 'CART_ADD', payload: { sku, name, price } }, '*');
+    }
+  </script>
+</body></html>

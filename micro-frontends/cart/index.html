@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><meta charset="UTF-8"/><title>MFE Cart (:3012)</title>
+<style>body{font-family:system-ui;margin:14px;background:#f0fdfa} .box{background:#fff;border:1px solid #99f6e4;border-radius:10px;padding:12px} ul{padding-left:18px;font-size:13px}</style>
+</head>
+<body>
+  <small style="color:#0f766e;font-weight:700">MFE CART · Team B (:3012)</small>
+  <div class="box">
+    <div><b>Giỏ hàng (<span id="cnt">0</span>)</b> · Tổng: <b id="tot">0đ</b></div>
+    <ul id="list"></ul>
+  </div>
+  <script>
+    const items = [];
+    window.addEventListener('message', (e) => {
+      if (e.data?.type === 'CART_SYNC') {
+        items.push(e.data.payload);
+        document.getElementById('cnt').textContent = items.length;
+        document.getElementById('tot').textContent = items.reduce((s,x)=>s+x.price,0).toLocaleString('vi-VN') + 'đ';
+        document.getElementById('list').innerHTML = items.map(x=>`<li>${x.name} (${x.price.toLocaleString('vi-VN')}đ)</li>`).join('');
+      }
+    });
+  </script>
+</body></html>

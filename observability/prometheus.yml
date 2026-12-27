@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: 'shopmini-services'
+    static_configs:
+      - targets:
+          - 'order-service:3001'
+          - 'payment-service:3002'
+          - 'inventory-service:3003'
+          - 'voucher-service:3005'
